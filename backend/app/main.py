@@ -32,7 +32,7 @@ import base64
 import numpy as np   
 
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-flash-latest"
 
 if GEMINI_KEY:
     genai.configure(api_key=GEMINI_KEY)
@@ -731,7 +731,7 @@ def test_ai_key():
         return {"status": "error", "message": "GEMINI_API_KEY environment variable not found."}
 
     # Define the minimal test API call parameters
-    test_url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    test_url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
     headers = {"Content-Type": "application/json"}
     payload = {
         "contents": [{"parts": [{"text": "Test API key connectivity"}]}]

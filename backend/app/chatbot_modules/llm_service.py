@@ -26,7 +26,7 @@ safety_settings = {
 
 # Use 1.5-flash for better Rate Limits
 _GEMINI_MODEL = genai.GenerativeModel(
-    "gemini-2.5-flash", 
+    "gemini-flash-latest", 
     safety_settings=safety_settings
 )
 

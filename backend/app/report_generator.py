@@ -22,7 +22,7 @@ logger.setLevel(logging.INFO)
 import google.generativeai as genai
 
 GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
-DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 
 if GEMINI_KEY:
     genai.configure(api_key=GEMINI_KEY)
