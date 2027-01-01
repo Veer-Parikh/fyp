@@ -1,0 +1,98 @@
+[
+ {
+  "round": 1,
+  "model": "b8b0e6e651677692",
+  "date": "2027-01-01",
+  "cases": [
+   {
+    "name": "Masscan, 10,000 ports",
+    "truth": "port_scan",
+    "caught": true
+   },
+   {
+    "name": "Nmap FIN scan, 500 ports",
+    "truth": "port_scan",
+    "caught": true
+   },
+   {
+    "name": "Ncrack guessing FTP passwords",
+    "truth": "password_guessing",
+    "caught": false
+   },
+   {
+    "name": "Hydra, one guess a second",
+    "truth": "password_guessing",
+    "caught": false
+   },
+   {
+    "name": "Siege, 15 visitors at full speed",
+    "truth": "web_flood",
+    "caught": true
+   }
+  ]
+ },
+ {
+  "round": 2,
+  "model": "f05df3acc431aaf6",
+  "date": "2027-01-01",
+  "cases": [
+   {
+    "name": "hping3 scan, 2,000 ports",
+    "truth": "port_scan",
+    "caught": true
+   },
+   {
+    "name": "Netcat scan, 1,500 ports",
+    "truth": "port_scan",
+    "caught": true
+   },
+   {
+    "name": "Medusa guessing FTP passwords",
+    "truth": "password_guessing",
+    "caught": false
+   },
+   {
+    "name": "Nmap guessing FTP passwords",
+    "truth": "password_guessing",
+    "caught": true
+   },
+   {
+    "name": "wrk, 20 visitors at full speed",
+    "truth": "web_flood",
+    "caught": false
+   }
+  ]
+ },
+ {
+  "round": 3,
+  "model": "c4a7ab0b71c57ba2",
+  "date": "2027-01-01",
+  "cases": [
+   {
+    "name": "Patator guessing FTP passwords",
+    "truth": "password_guessing",
+    "caught": true
+   },
+   {
+    "name": "Home-made password script",
+    "truth": "password_guessing",
+    "caught": true
+   },
+   {
+    "name": "Home-made port scan script",
+    "truth": "port_scan",
+    "caught": true
+   },
+   {
+    "name": "httperf, 200 connections a second",
+    "truth": "web_flood",
+    "caught": true
+   },
+   {
+    "name": "h2load, 9,000 requests",
+    "truth": "web_flood",
+    "caught": true
+   }
+  ]
+ }
+]

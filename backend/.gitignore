@@ -1,0 +1,7 @@
+.env
+*.pcap
+!data/demo/capture.pcap
+*.log
+cicflowmeter/logs/
+cicflowmeter/CICFlowMeter-4.0/bin/logs/
+archive.sqlite

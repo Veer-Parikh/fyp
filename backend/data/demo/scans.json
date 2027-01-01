@@ -1,0 +1,197 @@
+[
+ {
+  "kind": "ports",
+  "name": "Port scan",
+  "services": [
+   {
+    "port": 21,
+    "protocol": "tcp",
+    "name": "ftp",
+    "product": "vsftpd",
+    "version": "3.0.3",
+    "cpe": "cpe:/a:vsftpd:vsftpd:3.0.3",
+    "label": "FTP"
+   },
+   {
+    "port": 22,
+    "protocol": "tcp",
+    "name": "ssh",
+    "product": "OpenSSH",
+    "version": "8.5p1",
+    "cpe": "cpe:/a:openbsd:openssh:8.5p1",
+    "label": "SSH"
+   },
+   {
+    "port": 80,
+    "protocol": "tcp",
+    "name": "http",
+    "product": "Apache httpd",
+    "version": "2.4.49",
+    "cpe": "cpe:/a:apache:http_server:2.4.49",
+    "label": "Web"
+   },
+   {
+    "port": 6379,
+    "protocol": "tcp",
+    "name": "redis",
+    "product": "Redis",
+    "version": "7.0.10",
+    "cpe": "cpe:/a:redislabs:redis:7.0.10",
+    "label": "Redis"
+   }
+  ],
+  "weaknesses": [],
+  "covered": "the first 10,000 ports and two common databases",
+  "incomplete": false,
+  "target": "10.77.0.10",
+  "address": "10.77.0.10",
+  "added": 1798793322.6767955
+ },
+ {
+  "kind": "web",
+  "name": "Web check",
+  "services": [],
+  "weaknesses": [
+   {
+    "kind": "web",
+    "fix": "headers",
+    "severity": "low",
+    "title": "Cookie \"session\" is not fully protected",
+    "detail": "A script or another site could misuse the visitor's session.",
+    "evidence": "HttpOnly and SameSite missing, first seen on /about.",
+    "source": "Web check",
+    "port": 80,
+    "url": "http://10.77.0.10"
+   },
+   {
+    "kind": "web",
+    "fix": "headers",
+    "severity": "medium",
+    "title": "No content security policy",
+    "detail": "If an attacker slips a script into a page, the browser has no rule telling it not to run.",
+    "evidence": "The Content-Security-Policy header is missing.",
+    "source": "Web check",
+    "port": 80,
+    "url": "http://10.77.0.10"
+   },
+   {
+    "kind": "web",
+    "fix": "headers",
+    "severity": "low",
+    "title": "Pages can be embedded in other sites",
+    "detail": "Another site could show this one invisibly and trick people into clicking.",
+    "evidence": "Neither X-Frame-Options nor frame-ancestors is set.",
+    "source": "Web check",
+    "port": 80,
+    "url": "http://10.77.0.10"
+   },
+   {
+    "kind": "web",
+    "fix": "headers",
+    "severity": "low",
+    "title": "Browsers may guess file types",
+    "detail": "An uploaded file could be treated as a script.",
+    "evidence": "X-Content-Type-Options is not set to nosniff.",
+    "source": "Web check",
+    "port": 80,
+    "url": "http://10.77.0.10"
+   },
+   {
+    "kind": "web",
+    "fix": "headers",
+    "severity": "low",
+    "title": "The server announces its software versions",
+    "detail": "This tells an attacker exactly which known flaws to try.",
+    "evidence": "Responses include \"Apache/2.4.49 (Unix), PHP/7.4.3\".",
+    "source": "Web check",
+    "port": 80,
+    "url": "http://10.77.0.10"
+   },
+   {
+    "kind": "web",
+    "fix": "tls",
+    "severity": "high",
+    "title": "Sign-in page without encryption",
+    "detail": "Passwords typed here can be read by anyone who can see the traffic.",
+    "evidence": "/login has a password field and is served over http.",
+    "source": "Web check",
+    "port": 80,
+    "url": "http://10.77.0.10"
+   },
+   {
+    "port": 80,
+    "source": "Web check",
+    "kind": "cve",
+    "severity": "critical",
+    "title": "CVE-2021-42013 in Apache 2.4.49",
+    "detail": "It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed.",
+    "cve": "CVE-2021-42013",
+    "score": 9.8,
+    "impact": "HHH",
+    "evidence": "The service reports version 2.4.49, which the archive lists as affected. Some systems fix flaws without changing the version, so confirm before acting.",
+    "url": "http://10.77.0.10"
+   },
+   {
+    "port": 80,
+    "source": "Web check",
+    "kind": "cve",
+    "severity": "high",
+    "title": "CVE-2021-41524 in Apache 2.4.49",
+    "detail": "While fuzzing the 2.4.49 httpd, a new null pointer dereference was detected during HTTP/2 request processing, allowing an external source to DoS the server. This requires a specially crafted request. The vulnerability was recently introduced in version 2.4.49. No exploit is known to the project.",
+    "cve": "CVE-2021-41524",
+    "score": 7.5,
+    "impact": "NNH",
+    "evidence": "The service reports version 2.4.49, which the archive lists as affected. Some systems fix flaws without changing the version, so confirm before acting.",
+    "url": "http://10.77.0.10"
+   },
+   {
+    "port": 80,
+    "source": "Web check",
+    "kind": "cve",
+    "severity": "high",
+    "title": "CVE-2021-41773 in Apache 2.4.49",
+    "detail": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed.",
+    "cve": "CVE-2021-41773",
+    "score": 7.5,
+    "impact": "HNN",
+    "evidence": "The service reports version 2.4.49, which the archive lists as affected. Some systems fix flaws without changing the version, so confirm before acting.",
+    "url": "http://10.77.0.10"
+   }
+  ],
+  "pages": [
+   {
+    "path": "/",
+    "status": 200,
+    "title": "Northwind Parts",
+    "forms": 0,
+    "sign_in": false
+   },
+   {
+    "path": "/catalogue",
+    "status": 200,
+    "title": "Northwind Parts",
+    "forms": 0,
+    "sign_in": false
+   },
+   {
+    "path": "/login",
+    "status": 200,
+    "title": "Northwind Parts",
+    "forms": 1,
+    "sign_in": true
+   },
+   {
+    "path": "/about",
+    "status": 200,
+    "title": "Northwind Parts",
+    "forms": 0,
+    "sign_in": false
+   }
+  ],
+  "site": "http://10.77.0.10",
+  "covered": "4 pages",
+  "target": "10.77.0.10",
+  "address": "10.77.0.10",
+  "added": 1798793322.6767955
+ }
+]

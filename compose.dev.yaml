@@ -1,0 +1,5 @@
+# For working on the interface: docker compose -f compose.yaml -f compose.dev.yaml up -d
+# Then: API_URL=http://127.0.0.1:39000 npm --prefix frontend run dev -- --port 3301
+services:
+  api:
+    ports: ["127.0.0.1:39000:9000"]

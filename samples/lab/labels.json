@@ -1,0 +1,178 @@
+[
+ {
+  "file": "nmap-connect-scan.pcap",
+  "label": "port_scan",
+  "name": "Nmap connect scan, 1,000 ports",
+  "attacker": "10.77.0.201",
+  "tool": "Practice lab recording",
+  "set": "design"
+ },
+ {
+  "file": "nmap-syn-20000-ports.pcap",
+  "label": "port_scan",
+  "name": "Nmap SYN scan, 20,000 ports",
+  "attacker": "10.77.0.202",
+  "tool": "Practice lab recording",
+  "set": "design"
+ },
+ {
+  "file": "nmap-slow-scan.pcap",
+  "label": "port_scan",
+  "name": "Nmap slow scan, 2.5 ports a second",
+  "attacker": "10.77.0.203",
+  "tool": "Practice lab recording",
+  "set": "design"
+ },
+ {
+  "file": "nmap-udp-scan.pcap",
+  "label": "port_scan",
+  "name": "Nmap UDP scan, 60 ports",
+  "attacker": "10.77.0.204",
+  "tool": "Practice lab recording",
+  "set": "design"
+ },
+ {
+  "file": "nmap-version-scan.pcap",
+  "label": "port_scan",
+  "name": "Nmap version scan, 200 ports",
+  "attacker": "10.77.0.205",
+  "tool": "Practice lab recording",
+  "set": "design"
+ },
+ {
+  "file": "hydra-ftp.pcap",
+  "label": "password_guessing",
+  "name": "Hydra guessing FTP passwords",
+  "attacker": "10.77.0.206",
+  "tool": "Practice lab recording",
+  "set": "design"
+ },
+ {
+  "file": "apachebench.pcap",
+  "label": "web_flood",
+  "name": "ApacheBench, 4,000 requests",
+  "attacker": "10.77.0.207",
+  "tool": "Practice lab recording",
+  "set": "design"
+ },
+ {
+  "file": "blind-masscan.pcap",
+  "label": "port_scan",
+  "name": "Masscan, 10,000 ports",
+  "attacker": "10.77.0.211",
+  "tool": "Practice lab recording",
+  "set": "round 1"
+ },
+ {
+  "file": "blind-fin-scan.pcap",
+  "label": "port_scan",
+  "name": "Nmap FIN scan, 500 ports",
+  "attacker": "10.77.0.212",
+  "tool": "Practice lab recording",
+  "set": "round 1"
+ },
+ {
+  "file": "blind-ncrack.pcap",
+  "label": "password_guessing",
+  "name": "Ncrack guessing FTP passwords",
+  "attacker": "10.77.0.213",
+  "tool": "Practice lab recording",
+  "set": "round 1"
+ },
+ {
+  "file": "blind-hydra-slow.pcap",
+  "label": "password_guessing",
+  "name": "Hydra, one guess a second",
+  "attacker": "10.77.0.214",
+  "tool": "Practice lab recording",
+  "set": "round 1"
+ },
+ {
+  "file": "blind-siege.pcap",
+  "label": "web_flood",
+  "name": "Siege, 15 visitors at full speed",
+  "attacker": "10.77.0.215",
+  "tool": "Practice lab recording",
+  "set": "round 1"
+ },
+ {
+  "file": "r2-hping-scan.pcap",
+  "label": "port_scan",
+  "name": "hping3 scan, 2,000 ports",
+  "attacker": "10.77.0.221",
+  "tool": "Practice lab recording",
+  "set": "round 2"
+ },
+ {
+  "file": "r2-netcat-scan.pcap",
+  "label": "port_scan",
+  "name": "Netcat scan, 1,500 ports",
+  "attacker": "10.77.0.222",
+  "tool": "Practice lab recording",
+  "set": "round 2"
+ },
+ {
+  "file": "r2-medusa.pcap",
+  "label": "password_guessing",
+  "name": "Medusa guessing FTP passwords",
+  "attacker": "10.77.0.223",
+  "tool": "Practice lab recording",
+  "set": "round 2"
+ },
+ {
+  "file": "r2-nmap-ftp-brute.pcap",
+  "label": "password_guessing",
+  "name": "Nmap guessing FTP passwords",
+  "attacker": "10.77.0.224",
+  "tool": "Practice lab recording",
+  "set": "round 2"
+ },
+ {
+  "file": "r2-wrk.pcap",
+  "label": "web_flood",
+  "name": "wrk, 20 visitors at full speed",
+  "attacker": "10.77.0.225",
+  "tool": "Practice lab recording",
+  "set": "round 2"
+ },
+ {
+  "file": "r3-patator.pcap",
+  "label": "password_guessing",
+  "name": "Patator guessing FTP passwords",
+  "attacker": "10.77.0.231",
+  "tool": "Practice lab recording",
+  "set": "round 3"
+ },
+ {
+  "file": "r3-curl-guess.pcap",
+  "label": "password_guessing",
+  "name": "Home-made password script",
+  "attacker": "10.77.0.232",
+  "tool": "Practice lab recording",
+  "set": "round 3"
+ },
+ {
+  "file": "r3-shell-scan.pcap",
+  "label": "port_scan",
+  "name": "Home-made port scan script",
+  "attacker": "10.77.0.233",
+  "tool": "Practice lab recording",
+  "set": "round 3"
+ },
+ {
+  "file": "r3-httperf.pcap",
+  "label": "web_flood",
+  "name": "httperf, 200 connections a second",
+  "attacker": "10.77.0.234",
+  "tool": "Practice lab recording",
+  "set": "round 3"
+ },
+ {
+  "file": "r3-h2load.pcap",
+  "label": "web_flood",
+  "name": "h2load, 9,000 requests",
+  "attacker": "10.77.0.235",
+  "tool": "Practice lab recording",
+  "set": "round 3"
+ }
+]

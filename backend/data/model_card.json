@@ -1,0 +1,816 @@
+{
+ "version": "behaviour-1",
+ "labels": [
+  "normal",
+  "port_scan",
+  "password_guessing",
+  "syn_flood",
+  "udp_flood",
+  "web_flood"
+ ],
+ "features": [
+  "ports_tried",
+  "packets_per_port",
+  "connections_per_s",
+  "unanswered",
+  "refused",
+  "packets_per_s",
+  "bytes_per_packet",
+  "reply_ratio",
+  "udp_share",
+  "packets_per_connection",
+  "logins_per_s",
+  "web_requests_per_s",
+  "busiest_port",
+  "sources",
+  "target_packets_per_s",
+  "rhythm"
+ ],
+ "training_windows": {
+  "normal": 13097,
+  "port_scan": 498,
+  "password_guessing": 417,
+  "syn_flood": 1568,
+  "udp_flood": 1067,
+  "web_flood": 608
+ },
+ "real_normal_windows_in_training": 217,
+ "normal": {
+  "ports_tried": 1.0,
+  "packets_per_port": 65.0,
+  "connections_per_s": 0.4423802529432243,
+  "unanswered": 0.0,
+  "refused": 0.0,
+  "packets_per_s": 21.045043874336322,
+  "bytes_per_packet": 144.5873362445415,
+  "reply_ratio": 0.8823529411764706,
+  "udp_share": 0.0,
+  "packets_per_connection": 23.0,
+  "logins_per_s": 0.0,
+  "web_requests_per_s": 0.0,
+  "busiest_port": 1.0,
+  "sources": 1.0,
+  "target_packets_per_s": 39.671267465439016,
+  "rhythm": 1.0676440576488875
+ },
+ "normal_high": {
+  "ports_tried": 4.0,
+  "packets_per_port": 1509.3999999999978,
+  "connections_per_s": 6.400953135250179,
+  "unanswered": 0.0,
+  "refused": 0.0,
+  "packets_per_s": 242.07142475843148,
+  "bytes_per_packet": 840.0256310679606,
+  "reply_ratio": 2.714458874458874,
+  "udp_share": 1.0,
+  "packets_per_connection": 1394.199999999999,
+  "logins_per_s": 1.7191718963843108,
+  "web_requests_per_s": 25.99204188530254,
+  "busiest_port": 1.0,
+  "sources": 4.0,
+  "target_packets_per_s": 683.0876575309139,
+  "rhythm": 3.228332622816196
+ },
+ "limits": {
+  "ports_tried": 20850.0,
+  "packets_per_port": 17265.0,
+  "connections_per_s": 19860.0,
+  "unanswered": 1.0,
+  "refused": 1.0,
+  "packets_per_s": 19860.0,
+  "bytes_per_packet": 1535.7142857142858,
+  "reply_ratio": 5.0,
+  "udp_share": 1.0,
+  "packets_per_connection": 10002.0,
+  "logins_per_s": 2500.0,
+  "web_requests_per_s": 5928.219191221849,
+  "busiest_port": 1.0,
+  "sources": 18999.0,
+  "target_packets_per_s": 18714.0,
+  "rhythm": 10.0
+ },
+ "evaluation": {
+  "real_attacks": [
+   {
+    "name": "CIC-DDoS-2019-SynFlood",
+    "origin": "CIC-DDoS-2019",
+    "set": "design",
+    "truth": "syn_flood",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "syn_flood": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": "First called a port scan, because it sprays 8,450 ports. Repeated, scattered floods were added to the simulator."
+   },
+   {
+    "name": "CIC-DDoS-2019-DNS",
+    "origin": "CIC-DDoS-2019",
+    "set": "design",
+    "truth": "udp_flood",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "udp_flood": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "CIC-DDoS-2019-WebDDoS",
+    "origin": "CIC-DDoS-2019",
+    "set": "design",
+    "truth": "web_flood",
+    "windows": 83,
+    "correct": 0,
+    "verdicts": {
+     "normal": 83
+    },
+    "flagged": 0,
+    "detected": false,
+    "old_rule": 0,
+    "note": "Missed. At about one connection a second it looks like a person browsing. Known limit."
+   },
+   {
+    "name": "Nmap connect scan, 1,000 ports",
+    "origin": "Practice lab recording",
+    "set": "design",
+    "truth": "port_scan",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "port_scan": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Nmap SYN scan, 20,000 ports",
+    "origin": "Practice lab recording",
+    "set": "design",
+    "truth": "port_scan",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "port_scan": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": "Unclear in one version, because 20,000 ports in a second resembles a flood. Faster scans were added to the simulator."
+   },
+   {
+    "name": "Nmap slow scan, 2.5 ports a second",
+    "origin": "Practice lab recording",
+    "set": "design",
+    "truth": "port_scan",
+    "windows": 4,
+    "correct": 4,
+    "verdicts": {
+     "port_scan": 4
+    },
+    "flagged": 4,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Nmap UDP scan, 60 ports",
+    "origin": "Practice lab recording",
+    "set": "design",
+    "truth": "port_scan",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "port_scan": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": "First called a UDP flood. Slow, mostly unanswered UDP scans were added to the simulator."
+   },
+   {
+    "name": "Nmap version scan, 200 ports",
+    "origin": "Practice lab recording",
+    "set": "design",
+    "truth": "port_scan",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "port_scan": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Hydra guessing FTP passwords",
+    "origin": "Practice lab recording",
+    "set": "design",
+    "truth": "password_guessing",
+    "windows": 3,
+    "correct": 3,
+    "verdicts": {
+     "password_guessing": 3
+    },
+    "flagged": 3,
+    "detected": true,
+    "old_rule": 0,
+    "note": "First missed, because Hydra sends many passwords over one connection. A sign-in estimate was added."
+   },
+   {
+    "name": "ApacheBench, 4,000 requests",
+    "origin": "Practice lab recording",
+    "set": "design",
+    "truth": "web_flood",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "web_flood": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": "Unclear in one version, because the simulator stopped at 900 requests a second. The range was widened."
+   },
+   {
+    "name": "Masscan, 10,000 ports",
+    "origin": "Practice lab recording",
+    "set": "round 1",
+    "truth": "port_scan",
+    "windows": 2,
+    "correct": 2,
+    "verdicts": {
+     "port_scan": 2
+    },
+    "flagged": 2,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Nmap FIN scan, 500 ports",
+    "origin": "Practice lab recording",
+    "set": "round 1",
+    "truth": "port_scan",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "port_scan": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Ncrack guessing FTP passwords",
+    "origin": "Practice lab recording",
+    "set": "round 1",
+    "truth": "password_guessing",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "password_guessing": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": "Missed in the first blind round. It made 93 guesses a second over one connection and the simulator stopped at 40. The range was widened."
+   },
+   {
+    "name": "Hydra, one guess a second",
+    "origin": "Practice lab recording",
+    "set": "round 1",
+    "truth": "password_guessing",
+    "windows": 4,
+    "correct": 0,
+    "verdicts": {
+     "normal": 4
+    },
+    "flagged": 0,
+    "detected": false,
+    "old_rule": 0,
+    "note": "Missed in the first blind round. Without reading the contents, this looks like a mail program. Known limit."
+   },
+   {
+    "name": "Siege, 15 visitors at full speed",
+    "origin": "Practice lab recording",
+    "set": "round 1",
+    "truth": "web_flood",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "web_flood": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "hping3 scan, 2,000 ports",
+    "origin": "Practice lab recording",
+    "set": "round 2",
+    "truth": "port_scan",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "port_scan": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Netcat scan, 1,500 ports",
+    "origin": "Practice lab recording",
+    "set": "round 2",
+    "truth": "port_scan",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "port_scan": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Medusa guessing FTP passwords",
+    "origin": "Practice lab recording",
+    "set": "round 2",
+    "truth": "password_guessing",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "password_guessing": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": "Unclear in the second blind round. Speed and connection reuse are now simulated independently for every sign-in and web attack."
+   },
+   {
+    "name": "Nmap guessing FTP passwords",
+    "origin": "Practice lab recording",
+    "set": "round 2",
+    "truth": "password_guessing",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "password_guessing": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "wrk, 20 visitors at full speed",
+    "origin": "Practice lab recording",
+    "set": "round 2",
+    "truth": "web_flood",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "web_flood": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": "Missed in the second blind round. It sent 11,000 requests a second over 20 connections, and no simulated flood reused connections."
+   },
+   {
+    "name": "Patator guessing FTP passwords",
+    "origin": "Practice lab recording",
+    "set": "round 3",
+    "truth": "password_guessing",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "password_guessing": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Home-made password script",
+    "origin": "Practice lab recording",
+    "set": "round 3",
+    "truth": "password_guessing",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "password_guessing": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "Home-made port scan script",
+    "origin": "Practice lab recording",
+    "set": "round 3",
+    "truth": "port_scan",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "port_scan": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "httperf, 200 connections a second",
+    "origin": "Practice lab recording",
+    "set": "round 3",
+    "truth": "web_flood",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "web_flood": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   },
+   {
+    "name": "h2load, 9,000 requests",
+    "origin": "Practice lab recording",
+    "set": "round 3",
+    "truth": "web_flood",
+    "windows": 1,
+    "correct": 1,
+    "verdicts": {
+     "web_flood": 1
+    },
+    "flagged": 1,
+    "detected": true,
+    "old_rule": 0,
+    "note": ""
+   }
+  ],
+  "examples": {
+   "syn_flood": {
+    "name": "CIC-DDoS-2019-SynFlood",
+    "confidence": 0.9986774776724302,
+    "features": {
+     "ports_tried": 8450.0,
+     "packets_per_port": 2.2222,
+     "connections_per_s": 18778.0,
+     "unanswered": 0.5986,
+     "refused": 0.432,
+     "packets_per_s": 18778.0,
+     "bytes_per_packet": 40.0,
+     "reply_ratio": 0.4014,
+     "udp_share": 0.0,
+     "packets_per_connection": 2.0047,
+     "logins_per_s": 0.0,
+     "web_requests_per_s": 0.0,
+     "busiest_port": 0.0005,
+     "sources": 1.0,
+     "target_packets_per_s": 18778.0,
+     "rhythm": 2.1626
+    }
+   },
+   "udp_flood": {
+    "name": "CIC-DDoS-2019-DNS",
+    "confidence": 0.9903941065457396,
+    "features": {
+     "ports_tried": 43.0,
+     "packets_per_port": 2.0465,
+     "connections_per_s": 44.0,
+     "unanswered": 0.0,
+     "refused": 0.0,
+     "packets_per_s": 88.0,
+     "bytes_per_packet": 1417.4545,
+     "reply_ratio": 0.0,
+     "udp_share": 1.0,
+     "packets_per_connection": 2.0,
+     "logins_per_s": 0.0,
+     "web_requests_per_s": 0.0,
+     "busiest_port": 0.0455,
+     "sources": 1.0,
+     "target_packets_per_s": 88.0,
+     "rhythm": 1.5841
+    }
+   },
+   "port_scan": {
+    "name": "Home-made port scan script",
+    "confidence": 0.9998185599439658,
+    "features": {
+     "ports_tried": 900.0,
+     "packets_per_port": 1.0133,
+     "connections_per_s": 149.2297,
+     "unanswered": 0.0,
+     "refused": 0.9967,
+     "packets_per_s": 151.2195,
+     "bytes_per_packet": 59.8717,
+     "reply_ratio": 0.9934,
+     "udp_share": 0.0,
+     "packets_per_connection": 1.0133,
+     "logins_per_s": 1.3265,
+     "web_requests_per_s": 0.1658,
+     "busiest_port": 0.0055,
+     "sources": 1.0,
+     "target_packets_per_s": 151.2195,
+     "rhythm": 0.5993
+    }
+   },
+   "password_guessing": {
+    "name": "Home-made password script",
+    "confidence": 0.99945294159498,
+    "features": {
+     "ports_tried": 1.0,
+     "packets_per_port": 1050.0,
+     "connections_per_s": 51.3615,
+     "unanswered": 0.0,
+     "refused": 0.0,
+     "packets_per_s": 359.5307,
+     "bytes_per_packet": 57.4686,
+     "reply_ratio": 0.8571,
+     "udp_share": 0.0,
+     "packets_per_connection": 7.0,
+     "logins_per_s": 51.3615,
+     "web_requests_per_s": 0.0,
+     "busiest_port": 1.0,
+     "sources": 1.0,
+     "target_packets_per_s": 359.5307,
+     "rhythm": 2.1215
+    }
+   },
+   "web_flood": {
+    "name": "httperf, 200 connections a second",
+    "confidence": 0.9981586345161579,
+    "features": {
+     "ports_tried": 1.0,
+     "packets_per_port": 24000.0,
+     "connections_per_s": 200.1044,
+     "unanswered": 0.0,
+     "refused": 0.0,
+     "packets_per_s": 2401.253,
+     "bytes_per_packet": 77.0,
+     "reply_ratio": 0.5833,
+     "udp_share": 0.0,
+     "packets_per_connection": 12.0,
+     "logins_per_s": 0.0,
+     "web_requests_per_s": 800.4177,
+     "busiest_port": 1.0,
+     "sources": 1.0,
+     "target_packets_per_s": 2401.253,
+     "rhythm": 2.2541
+    }
+   }
+  },
+  "real_normal": [
+   {
+    "name": "CIC-DDoS-2019-Benign (last 60%)",
+    "windows": 355,
+    "false_alarms": 0,
+    "unclear": 0,
+    "old_rule": 0,
+    "examples": []
+   },
+   {
+    "name": "tcp",
+    "windows": 93,
+    "false_alarms": 0,
+    "unclear": 0,
+    "old_rule": 0,
+    "examples": []
+   },
+   {
+    "name": "new",
+    "windows": 91,
+    "false_alarms": 0,
+    "unclear": 0,
+    "old_rule": 0,
+    "examples": []
+   },
+   {
+    "name": "ftp",
+    "windows": 1,
+    "false_alarms": 0,
+    "unclear": 0,
+    "old_rule": 0,
+    "examples": []
+   },
+   {
+    "name": "capture_flood",
+    "windows": 21,
+    "false_alarms": 0,
+    "unclear": 0,
+    "old_rule": 0,
+    "examples": []
+   },
+   {
+    "name": "Practice lab visitors",
+    "windows": 11,
+    "false_alarms": 0,
+    "unclear": 0,
+    "old_rule": 0,
+    "examples": []
+   }
+  ],
+  "false_alarm_rate": 0.0,
+  "normal_windows": 572,
+  "false_alarms": 0,
+  "simulated": {
+   "labels": [
+    "normal",
+    "port_scan",
+    "password_guessing",
+    "syn_flood",
+    "udp_flood",
+    "web_flood"
+   ],
+   "matrix": [
+    [
+     3740,
+     0,
+     1,
+     0,
+     1,
+     3
+    ],
+    [
+     0,
+     150,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     125,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     523,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     308,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     204
+    ]
+   ],
+   "recall": {
+    "normal": 0.9987,
+    "port_scan": 0.9934,
+    "password_guessing": 0.9921,
+    "syn_flood": 1.0,
+    "udp_flood": 1.0,
+    "web_flood": 1.0
+   },
+   "precision": {
+    "normal": 0.9997,
+    "port_scan": 1.0,
+    "password_guessing": 0.9921,
+    "syn_flood": 0.9981,
+    "udp_flood": 0.9968,
+    "web_flood": 0.9855
+   }
+  },
+  "faithfulness": {
+   "cases": 200,
+   "top3_drop": 0.981,
+   "random3_drop": 0.207
+  },
+  "windows_per_second": 1099,
+  "blind_rounds": [
+   {
+    "round": 1,
+    "model": "b8b0e6e651677692",
+    "date": "2027-01-01",
+    "cases": [
+     {
+      "name": "Masscan, 10,000 ports",
+      "truth": "port_scan",
+      "caught": true
+     },
+     {
+      "name": "Nmap FIN scan, 500 ports",
+      "truth": "port_scan",
+      "caught": true
+     },
+     {
+      "name": "Ncrack guessing FTP passwords",
+      "truth": "password_guessing",
+      "caught": false
+     },
+     {
+      "name": "Hydra, one guess a second",
+      "truth": "password_guessing",
+      "caught": false
+     },
+     {
+      "name": "Siege, 15 visitors at full speed",
+      "truth": "web_flood",
+      "caught": true
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "model": "f05df3acc431aaf6",
+    "date": "2027-01-01",
+    "cases": [
+     {
+      "name": "hping3 scan, 2,000 ports",
+      "truth": "port_scan",
+      "caught": true
+     },
+     {
+      "name": "Netcat scan, 1,500 ports",
+      "truth": "port_scan",
+      "caught": true
+     },
+     {
+      "name": "Medusa guessing FTP passwords",
+      "truth": "password_guessing",
+      "caught": false
+     },
+     {
+      "name": "Nmap guessing FTP passwords",
+      "truth": "password_guessing",
+      "caught": true
+     },
+     {
+      "name": "wrk, 20 visitors at full speed",
+      "truth": "web_flood",
+      "caught": false
+     }
+    ]
+   },
+   {
+    "round": 3,
+    "model": "c4a7ab0b71c57ba2",
+    "date": "2027-01-01",
+    "cases": [
+     {
+      "name": "Patator guessing FTP passwords",
+      "truth": "password_guessing",
+      "caught": true
+     },
+     {
+      "name": "Home-made password script",
+      "truth": "password_guessing",
+      "caught": true
+     },
+     {
+      "name": "Home-made port scan script",
+      "truth": "port_scan",
+      "caught": true
+     },
+     {
+      "name": "httperf, 200 connections a second",
+      "truth": "web_flood",
+      "caught": true
+     },
+     {
+      "name": "h2load, 9,000 requests",
+      "truth": "web_flood",
+      "caught": true
+     }
+    ]
+   }
+  ]
+ }
+}
