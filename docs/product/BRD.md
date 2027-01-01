@@ -1,100 +1,111 @@
-# Parallax — Business requirements
+# Parallax: business requirements
 
-**Version 1.0 · 1 January 2027** · Replaces the IDS XAI Suite scope. [Architecture](../architecture.md) · [Build plan](../plans/2027-01-01-parallax.md)
+**Version 2.0 · 1 January 2027** · [Architecture](../architecture.md) · [Decisions](../decisions/README.md)
 
 ## 1. The idea
 
-Security tools answer one of two questions. Scanners say what is **exposed**. Intrusion detection says what is **being attacked**. Someone then has to hold both answers in their head to decide what matters.
+Parallax is two security tools and one assistant, in one app that runs on your own computer.
 
-Parallax looks at the same system from both angles and puts the two views in one picture. Where they line up (an attack arriving at a door that is open and weak) is what to fix first. It explains every conclusion in plain sentences and lets you test a fix before you make it.
+| Part | The question it answers |
+| --- | --- |
+| **Vulnerability scanner** | What is weak on this system, and what should be fixed first? |
+| **Intrusion detection** | Who is attacking, how can you tell, and what should be done? |
+| **Assistant** | What does this mean? It answers from a library of security guidance and known flaws, and can read the record you have open. |
 
-The name is the method. Parallax is how two viewpoints give depth.
+The two tools are separate. Each has its own pages, records, reports and colour. Nothing one finds changes what the other says. Version 1 merged them into one picture. The owner did not find that useful, so version 2 takes them apart.
 
 ## 2. The problem
 
 | Today | What it costs |
 | --- | --- |
-| A scan lists dozens of findings with equal weight. | The one that is under attack is buried. |
+| A scan lists dozens of findings with equal weight. | The one that matters is buried. |
 | An intrusion alert gives a label and a score. | Nobody can check why, so it is ignored or blindly trusted. |
-| A chatbot knows security in general. | It knows nothing about the incident on screen. |
-| The first version of this project had all three as separate pages. | The user did the joining by hand. |
+| A security chatbot answers from memory. | It can invent a vulnerability, and nobody can tell. |
 
 ## 3. Who it is for
 
 | Person | Job to be done |
 | --- | --- |
-| **Analyst** (primary) | "Something hit our server. Tell me what it was, whether it could work, and what to do." |
-| **System owner** | "Give me the shortest list of changes that actually lowers the risk." |
-| **Examiner or learner** | "Show me how the decision was made, and let me try to break it." |
+| **System owner** | "Check my server and give me the shortest list of changes that lowers the risk." |
+| **Analyst** | "Something hit our network. Tell me what it was and what to do." |
+| **Examiner or learner** | "Show me how it decided, let me try to break it, and explain the words." |
 
-The first release is built to be demonstrated and judged: it runs offline on one machine, with a guided example and a safe practice lab.
+It is built to be demonstrated and judged: it runs on one machine, with a recorded example and a safe practice lab.
 
 ## 4. What makes it different
 
-1. **One picture, two views.** A slider separates and merges "exposed" and "under attack". Matched doors fuse.
-2. **Explanations you can push on.** Each detection shows exact feature contributions, a plain sentence, and *what would have had to be different* for it to look normal. A what-if panel re-runs the detector live.
-3. **Fixes tested before they are made.** Switch a fix on and watch attack paths break and the risk fall. The order is computed, not guessed.
-4. **Trained on simulation, judged on reality.** The detector never sees the real attack captures used to score it. Misses are published in the product.
-5. **No invented answers.** Each number traces to evidence. A failed step says it failed.
+1. **Explanations you can push on.** Each detection shows exact contributions, a plain sentence and what would have made it look ordinary. A what-if panel re-runs the detector.
+2. **Fixes tested before they are made.** Tick a fix and watch the risk fall. The order is computed, not guessed.
+3. **Trained on simulation, judged on reality.** The detector never learns from the real attack recordings used to score it. Misses are published in the product.
+4. **An assistant that shows its evidence.** It looks things up on this computer, quotes what it used and says so when it has nothing.
 
 ## 5. Scope
 
-### Must have
+### Vulnerability scanner
 
 | ID | Requirement | Accepted when |
 | --- | --- | --- |
-| R1 | Everything belongs to an **investigation** of one system | Captures, scans, detections, fixes, questions and the report open from one place |
-| R2 | Analyse an uploaded capture (PCAP or PCAPNG; IPv4 and IPv6; TCP, UDP and ICMP) | Every sample capture in `samples/captures` is read without rejection |
-| R3 | Name the attack: port scan, password guessing, SYN flood, UDP flood, web flood, or normal | Scored on real captures that were not used in training |
-| R4 | Explain each detection: contributions, plain sentence, counterfactual | Contributions add up exactly to the model's score |
-| R5 | Say "unclear" when confidence is low or traffic is unlike the training data | Shown as its own state, never as an attack or as normal |
-| R6 | Find exposure: port and version scan, and a web check | Runs only after the person confirms they may test the target |
-| R7 | Match services to known vulnerabilities from the local archive | Only exact version matches count toward risk |
-| R8 | Join both views into attack paths and one risk score | Every path and the score can be opened to show the arithmetic |
-| R9 | Recommend fixes in order and simulate them | Toggling a fix updates paths and score |
-| R10 | Live view with detection on a rolling window | Detects a lab drill while it is happening |
-| R11 | Practice lab with safe, bounded drills | The attacker container cannot reach anything but the lab target |
-| R12 | Ask questions about this investigation, with sources | Works with no cloud key. Every claim carries a source link |
-| R13 | Export a professional PDF report | Contains evidence references, method and limits |
-| R14 | Publish detector quality inside the product | Shows results on real data, including failures |
+| S1 | Check a system for open ports, versions and weak website settings | Runs only after the person confirms they may test it |
+| S2 | Match services to known vulnerabilities from the local archive | Only exact version matches count toward risk |
+| S3 | Show which door leads to which weak point and what could come of it | Every step opens its evidence |
+| S4 | Put fixes in order and simulate them | Ticking a fix updates the score |
+| S5 | Import Nmap XML, ZAP JSON and SARIF | Imported and own checks are read the same way |
+| S6 | Check again and say what changed | New and gone weak points are named |
+| S7 | Export a PDF | Contains evidence, method and limits |
 
-### Should have
+### Intrusion detection
 
-- OWASP ZAP as an optional deeper web scan
-- Import of saved Nmap XML, ZAP JSON and SARIF reports
-- Gemini for free-form answers when a key is supplied
-- Live capture from the user's own network adapter through a host sensor
+| ID | Requirement | Accepted when |
+| --- | --- | --- |
+| D1 | Read a recording (PCAP or PCAPNG; IPv4 and IPv6; TCP, UDP and ICMP) | Every sample in `samples/captures` is read |
+| D2 | Name the attack: port scan, password guessing, SYN flood, UDP flood, web flood, or ordinary | Scored on real recordings not used in training |
+| D3 | Explain each detection | Contributions add up exactly to the model's score |
+| D4 | Say "unclear" when confidence is low | Shown as its own state |
+| D5 | Watch live traffic on a rolling window | Names a lab attack while it happens |
+| D6 | Offer a practice lab with bounded attacks | The attacker cannot reach anything but the decoy |
+| D7 | Publish detector quality inside the product | Includes the failures |
+| D8 | Export a PDF | Contains evidence, method and limits |
+
+### Assistant
+
+| ID | Requirement | Accepted when |
+| --- | --- | --- |
+| A1 | Answer questions about attacks, weaknesses and defences | Works with no cloud key and no internet |
+| A2 | Look up a CVE by its number | An unknown number is reported as unknown, never guessed |
+| A3 | Read the open recording or system when asked about it | Each claim opens its evidence; the person can leave the record out |
+| A4 | Let Gemini write the answer, if the person switches it on | Off by default; says what is sent; unsupported names are thrown out |
+| A5 | Mark anything that does not come from the evidence | Labelled "General knowledge" |
 
 ### Not in this release
 
+- Joining the two tools' results into one picture or one score.
 - User accounts, teams and multi-host deployment. The app listens on this machine only.
 - Blocking traffic or changing systems. Parallax recommends; people act.
-- Exploiting weaknesses. Scans identify versions and settings.
-- Reading packet contents. Only headers and sizes are used or stored.
+- Exploiting weaknesses, and reading packet contents.
 
 ## 6. How we will know it worked
 
 | Measure | Target |
 | --- | --- |
-| Time from opening the app to understanding the demo attack | Under 2 minutes, without help |
-| Port scans, SYN floods and UDP floods detected on unseen real captures | Every capture flagged with the right name |
-| False alarms on unseen normal traffic | Under 2% of windows |
-| Explanations are faithful | Neutralising the top 3 reasons lowers confidence far more than 3 random ones |
-| Runs offline | Full demo with networking disabled, apart from the lab's own network |
+| Choosing the right tool from the start page | At once, without help |
+| Port scans and floods in unseen real recordings | Named correctly |
+| False alarms on unseen ordinary traffic | Under 2% of samples |
+| Library search on topic-labelled questions | The right topic is among the first five results at least 80% of the time |
+| Separation | A test fails if either tool imports the other |
 
-Measured results are in [evaluation](../guides/evaluation.md).
+Measured results are in [evaluation](../guides/evaluation.md) and the [version 2 verification](../audits/2027-01-01-two-tools.md).
 
 ## 7. Rules
 
-- **Permission.** Scans refuse public addresses unless the operator enables them, and always need confirmation.
-- **Privacy.** Payloads are never stored. Nothing leaves the machine unless a Gemini key is set, and then only evidence summaries do.
-- **Honesty.** Sample, lab and real data are labelled as such wherever they appear.
+- **Permission.** Checks refuse public addresses unless the operator enables them, and always need confirmation.
+- **Privacy.** Packet contents are never stored. Nothing leaves the machine unless a key is set *and* the person switches Gemini on. Then the question, the conversation and short evidence summaries do.
+- **Honesty.** A failed step says it failed. Sample and lab data are labelled.
 
 ## 8. Risks
 
 | Risk | Response |
 | --- | --- |
-| Slow web attacks look like browsing | Report the miss rate; show "unclear" rather than guessing |
-| Simulated training data differs from real traffic | All headline scores come from real captures |
-| The vulnerability archive ends in 2025 and covers 2020 onward | Say so wherever matches are shown |
-| A version match does not prove a system is exploitable | Call it a known vulnerability in that version, never a confirmed breach |
+| Slow attacks look like a person | Report the misses; show "unclear" rather than guessing |
+| A version match does not prove a system is exploitable | Call it a known flaw in that version, never a confirmed breach |
+| The vulnerability archive stops in 2025 | Say so where it is used |
+| Library answers without Gemini can miss the point of an unusual question | Show the sources, and say when nothing fits |

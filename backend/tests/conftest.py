@@ -7,9 +7,9 @@ os.environ.setdefault('PARALLAX_ARCHIVE', '/srv/parallax/archive.sqlite')
 
 import pytest
 
-from parallax.detections import analyse_capture
-from parallax.detector import detector
-from parallax.packets import ACK, RST, SYN, Packet
+from parallax.ids.detections import analyse_capture
+from parallax.ids.detector import detector
+from parallax.ids.packets import ACK, RST, SYN, Packet
 
 DEMO = Path(__file__).parents[1] / 'data' / 'demo'
 
@@ -18,11 +18,12 @@ DEMO = Path(__file__).parents[1] / 'data' / 'demo'
 def demo():
     import json
 
-    from parallax.exposure import ports
+    from parallax.scanner import ports
     analysis, table = analyse_capture((DEMO / 'capture.pcap').read_bytes(), detector())
     scans = json.loads((DEMO / 'scans.json').read_text())
     scans[0]['weaknesses'] = ports.weaknesses(scans[0]['services'])
-    return {'captures': [{'id': 'c1', 'name': 'demo', 'added': 0, 'analysis': analysis}], 'scans': scans, 'table': table}
+    return {'recording': {'id': 'r', 'title': 'Practice <b>lab</b> & more', 'name': 'demo', 'analysis': analysis}, 'table': table,
+            'system': {'id': 's', 'title': 'Decoy <b>&', 'target': '10.77.0.10', 'address': '10.77.0.10', 'scans': scans, 'problem': None}}
 
 
 def scan_packets(count=100, src='10.0.0.9', dst='10.0.0.1', start=1000.0, gap=.01):

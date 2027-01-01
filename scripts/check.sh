@@ -22,7 +22,8 @@ finish() {
 }
 
 docker build -q --target dev -t parallax-dev backend >/dev/null || exit 1
-[ -f backend/archive.sqlite ] || run python -m parallax.knowledge build data archive.sqlite || exit 1
+# The archive is rebuilt when its sources are newer, so the tests never read an old one.
+[ -f backend/archive.sqlite ] && [ -z "$(find backend/data backend/parallax/knowledge.py -maxdepth 1 -newer backend/archive.sqlite -type f)" ] || run python -m parallax.knowledge build data archive.sqlite || exit 1
 [ -d frontend/node_modules ] || npm --prefix frontend ci --no-audit --no-fund || exit 1
 
 for file in backend/tests/test_*.py; do start "backend $(basename "$file" .py)" run python -m pytest -q -p no:cacheprovider --tb=short "tests/$(basename "$file")"; done

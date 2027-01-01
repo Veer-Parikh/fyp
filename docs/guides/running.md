@@ -12,7 +12,9 @@ Open [http://127.0.0.1:3300](http://127.0.0.1:3300).
 docker compose down
 ```
 
-Investigations are kept in the Docker volume `parallax_data`. `docker compose down` leaves it alone. Adding `-v` deletes it.
+Recordings and systems are kept in the Docker volume `parallax_data`. `docker compose down` leaves it alone. Adding `-v` deletes it.
+
+Investigations from version 1 are split on the first start: each recording becomes a recording, and the checks become one system per address.
 
 ## Settings
 
@@ -22,7 +24,7 @@ Copy `.env.example` to `.env` and change what you need, then start again.
 | --- | --- |
 | `PARALLAX_PORT` | The port on this computer. Default 3300. |
 | `PARALLAX_ALLOW_PUBLIC_TARGETS` | `1` lets Parallax check public addresses. Leave it at `0` unless you are responsible for them. |
-| `GEMINI_API_KEY` | Adds a choice in Ask to let Gemini word the answers. Your question and short evidence summaries, including addresses, are then sent to Google. Recordings and files never are. |
+| `GEMINI_API_KEY` | Adds a switch in the assistant to let Gemini write the answers. It is off until you turn it on. Your questions, the conversation and short evidence summaries, including addresses, are then sent to Google. Recordings and files never are. |
 | `PARALLAX_HOSTS` | Extra host names it may be opened from, for example behind a proxy you run. |
 
 Parallax has no user accounts, so it listens on this computer only. If you put a proxy in front of it, add a sign-in there.
@@ -41,7 +43,7 @@ The sensor sends addresses, ports, flags, sizes and times to Parallax on the sam
 docker compose --profile zap up -d
 ```
 
-"Deeper website check" then becomes available in Exposure. It visits pages and applies ZAP's passive rules. It does not send attacks or fill in forms.
+"Deeper website check" then becomes available in the vulnerability scanner. It visits pages and applies ZAP's passive rules. It does not send attacks or fill in forms.
 
 ## When something is wrong
 

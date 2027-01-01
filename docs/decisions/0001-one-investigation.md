@@ -1,6 +1,6 @@
 # 1. One investigation, two angles
 
-**1 January 2027 · Accepted**
+**1 January 2027 · Replaced by [decision 5](0005-two-separate-tools.md)**
 
 **Problem** The prototype had an intrusion page, a scanning page and a chatbot that did not know about each other. The December rework tidied each one but kept them apart.
 

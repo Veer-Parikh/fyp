@@ -9,8 +9,8 @@ from random import Random
 
 import numpy as np
 
-from parallax.behaviour import NAMES
-from parallax.detector import DATA, Detector, judgeable
+from parallax.ids.behaviour import NAMES
+from parallax.ids.detector import DATA, Detector, judgeable
 
 from .realdata import ATTACKER, BENIGN_SPLIT, REAL_ATTACKS, REAL_NORMAL, SAMPLES, benign_split, capture_windows
 from .train import SEED, dataset

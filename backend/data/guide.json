@@ -1,0 +1,87 @@
+[
+ [
+  "Port scans",
+  "What is a port scan?",
+  "A port scan is when one machine tries many ports on another to learn which services answer. It does no harm by itself, but it is usually the first step before an attack. A scan that gets no answers has learned very little."
+ ],
+ [
+  "Port scans",
+  "How do I protect against port scans?",
+  "You cannot stop people from knocking, so leave little to find. Close every port that does not need to be reachable, allow the rest only from addresses that need them, and have the firewall drop unexpected traffic. Treat a scan that comes from inside your own network as urgent, because one of your machines may be infected."
+ ],
+ [
+  "Password guessing",
+  "How do I stop password guessing or brute force attacks?",
+  "Slow it down and make guessing useless. Lock or delay sign-in after about five wrong passwords, use keys for SSH, turn on a second step for every account that allows it, and let only known addresses reach remote sign-in. Then check the sign-in log for a success from the same address."
+ ],
+ [
+  "Floods",
+  "What is a SYN flood?",
+  "A SYN flood sends a stream of requests to open a connection and never finishes them. The server keeps room for each half-open connection until it runs out, and real visitors cannot connect. SYN cookies let a server answer without reserving that room, and most systems support them."
+ ],
+ [
+  "Floods",
+  "What is a UDP flood?",
+  "A UDP flood fills a network link or a server with UDP packets, which need no connection first. The target wastes effort on each one. Dropping unexpected UDP traffic at the firewall helps. When the flood is larger than the link, only the internet provider can filter it."
+ ],
+ [
+  "Floods",
+  "What is a denial of service attack, and what is a DDoS?",
+  "A denial of service attack makes a service unavailable by using up something it needs, such as bandwidth, memory or connections. In a distributed attack, or DDoS, many machines do it together, so blocking single addresses does not help much. Limits for each visitor, a caching or protection service in front of the site, and help from the provider are the usual defences."
+ ],
+ [
+  "Exposed databases",
+  "How do I protect Redis, MongoDB or another database from the network?",
+  "Let only the application reach it. Make the database listen on 127.0.0.1 or a private address, block its port at the firewall, turn on sign-in with a strong password, and keep it updated. Redis and MongoDB have often been found open to everyone without a password, and attackers look for them all the time."
+ ],
+ [
+  "Remote access",
+  "How do I make SSH safer?",
+  "Use keys and turn off password sign-in. Do not allow root to sign in directly, allow only the addresses that need it, and keep OpenSSH updated. Moving SSH to another port only cuts down noise. It does not stop anyone."
+ ],
+ [
+  "Remote access",
+  "Are FTP and Telnet safe to use?",
+  "No. Both send the username, password and everything else as readable text, so anyone on the path can take them. Use SFTP or FTPS to move files and SSH to sign in to machines."
+ ],
+ [
+  "Encryption",
+  "Is plain HTTP safe?",
+  "No. With plain http, anyone on the same network can read or change what passes, including passwords and session cookies. Serve every page over https, redirect http to it, and mark cookies as Secure."
+ ],
+ [
+  "Vulnerabilities",
+  "What is a CVE, and what does the CVSS score mean?",
+  "A CVE is the public number of one known vulnerability, such as CVE-2021-41773. The CVSS score rates how severe it is from 0 to 10, where 9 and above is critical. The score describes the flaw in general. How much it matters to you also depends on whether the software can be reached and what it protects."
+ ],
+ [
+  "Vulnerabilities",
+  "What is a zero-day vulnerability?",
+  "A zero-day is a flaw that attackers know about before its maker has a fix. You cannot update it away at first, so the defence is to limit what can be reached, separate systems from each other, and watch for unusual traffic."
+ ],
+ [
+  "Detection",
+  "What is an intrusion detection system, and how is it different from a firewall?",
+  "A firewall decides which traffic may pass. An intrusion detection system watches the traffic and raises an alert when it looks like an attack, without blocking it. An intrusion prevention system does both. They work best together, because a firewall lets allowed traffic through even when it is hostile."
+ ],
+ [
+  "Detection",
+  "What is a false positive or false alarm?",
+  "A false positive is an alert about something harmless, such as a backup that looks like a flood. Before acting, check whether someone expected the traffic, whether it has happened before, and what the logs of the target say. Too many false alarms are dangerous too, because people stop reading them."
+ ],
+ [
+  "Detection",
+  "What is MITRE ATT&CK?",
+  "MITRE ATT&CK is a public list of the methods attackers use, each with its own number. T1046, for example, is looking for network services, and T1110 is brute force. It gives teams one shared name for the same behaviour."
+ ],
+ [
+  "Firewalls",
+  "What does a firewall do, and how should I set it up?",
+  "A firewall allows or blocks traffic by address, port and direction. Start by blocking everything that comes in, then allow only what you need, from the addresses that need it. Limit outgoing traffic from servers too, and review the rules when a service is retired."
+ ],
+ [
+  "Responding",
+  "What should I do first when I am under attack?",
+  "Stop the damage, keep the evidence, then clean up. Disconnect or block the affected machine without switching it off, save logs and recordings, change passwords that may be known, and find out how the attacker got in before you restore anything. Tell the people responsible early."
+ ]
+]

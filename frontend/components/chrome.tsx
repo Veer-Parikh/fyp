@@ -1,38 +1,28 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { Mark } from './logo';
-import { NewInvestigation } from './new';
+import { AssistantProvider, useAssistant } from './assistant';
+import { Mark } from './parts';
 
-const PLACES = [['/', 'Investigations'], ['/live', 'Live'], ['/detector', 'Detector']] as const;
+const TOOLS = [['scanner', 'Vulnerability scanner'], ['ids', 'Intrusion detection']] as const;
+const PAGES = [['/ids', 'Recordings'], ['/ids/live', 'Live'], ['/ids/detector', 'Detector']] as const;
 
-export function Chrome({ children }: { children: React.ReactNode }) {
-  const here = usePathname();
-  const [adding, add] = useState(false);
+export const Chrome = ({ children }: { children: React.ReactNode }) => <AssistantProvider><Frame>{children}</Frame></AssistantProvider>;
+
+function Frame({ children }: { children: React.ReactNode }) {
+  const here = usePathname(), { open, setOpen } = useAssistant();
+  const tool = TOOLS.find(([id]) => here === `/${id}` || here.startsWith(`/${id}/`))?.[0];
+  const page = here.startsWith('/ids/live') ? '/ids/live' : here.startsWith('/ids/detector') ? '/ids/detector' : '/ids';
   return (
-    <>
+    <div className="app" data-tool={tool}>
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
-        <Link href="/" className="brand"><Mark /><span>Parallax</span></Link>
-        <nav aria-label="Main">
-          {PLACES.map(([to, name]) => {
-            const on = to === '/' ? here === '/' || here.startsWith('/i/') : here.startsWith(to);
-            return <Link key={to} href={to} aria-current={on ? 'page' : undefined}>{name}</Link>;
-          })}
-        </nav>
-        <button className="button" onClick={() => add(true)}>New investigation</button>
+        <Link href="/" className="brand" aria-label="Parallax, start page"><Mark /><span>Parallax</span></Link>
+        <nav className="tools" aria-label="Tools">{TOOLS.map(([id, name]) => <Link key={id} href={`/${id}`} data-tool={id} aria-current={tool === id ? 'true' : undefined}>{name}</Link>)}</nav>
+        {tool === 'ids' && <nav className="pages" aria-label="Intrusion detection">{PAGES.map(([to, name]) => <Link key={to} href={to} aria-current={page === to ? 'page' : undefined}>{name}</Link>)}</nav>}
+        <button className="button quiet" aria-expanded={open} onClick={() => setOpen(!open)}>Assistant</button>
       </header>
       <main id="main">{children}</main>
-      {adding && <NewInvestigation onClose={() => add(false)} />}
-    </>
+    </div>
   );
-}
-
-export function Notice({ tone = 'plain', children, action }: { tone?: 'plain' | 'bad'; children: React.ReactNode; action?: React.ReactNode }) {
-  return <div className={`notice ${tone}`} role={tone === 'bad' ? 'alert' : 'status'}><p>{children}</p>{action}</div>;
-}
-
-export function Loading({ children = 'Loading' }: { children?: string }) {
-  return <div className="loading" role="status"><Mark size={44} /><p>{children}</p></div>;
 }

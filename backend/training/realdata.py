@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from parallax.behaviour import windows
-from parallax.packets import CaptureReader
+from parallax.ids.behaviour import windows
+from parallax.ids.packets import CaptureReader
 
 SAMPLES = Path('/samples/captures')
 ATTACKER = '172.16.0.5'  # the attacking machine in the CIC-DDoS-2019 captures

@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
-from parallax.packets import PCAP_MAGIC, decode  # noqa: E402
+from parallax.ids.packets import PCAP_MAGIC, decode  # noqa: E402
 
 SNAP = 128
 BATCH = 4000

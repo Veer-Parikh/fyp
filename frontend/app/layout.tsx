@@ -3,7 +3,7 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Chrome } from '@/components/chrome';
 
-export const metadata: Metadata = { title: 'Parallax', description: 'See what is open on a system and what is attacking it, lined up.' };
+export const metadata: Metadata = { title: 'Parallax', description: 'A vulnerability scanner, an intrusion detector and a security assistant that run on your own computer.' };
 export const viewport: Viewport = { themeColor: '#191B2C', colorScheme: 'dark' };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

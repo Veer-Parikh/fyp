@@ -1,1 +1,1 @@
-"""Parallax: what is exposed, what is attacking it, and what to fix first."""
+"""Parallax: a vulnerability scanner and an intrusion detector, side by side and independent."""

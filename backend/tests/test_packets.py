@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from parallax.behaviour import windows
-from parallax.packets import ACK, RST, SYN, CaptureError, CaptureReader, Packet
+from parallax.ids.behaviour import windows
+from parallax.ids.packets import ACK, RST, SYN, CaptureError, CaptureReader, Packet
 
 SAMPLES = Path(__file__).parents[2] / 'samples' / 'captures'
 

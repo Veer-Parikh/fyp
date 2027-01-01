@@ -1,3 +1,5 @@
+import type { Severity } from './types.ts';
+
 export const ATTACK: Record<string, string> = {
   port_scan: 'Port scan', password_guessing: 'Password guessing', syn_flood: 'SYN flood', udp_flood: 'UDP flood', web_flood: 'Web flood', unclear: 'Unclear', normal: 'Ordinary',
 };
@@ -19,8 +21,10 @@ export function amount(value: number, unit: string) {
   const n = unit === 'share' ? (value > 0 && value < .005 ? 'under 1%' : `${Math.round(value * 100)}%`) : value >= 100 || Number.isInteger(value) ? Math.round(value).toLocaleString('en') : value >= 1 ? value.toFixed(1).replace(/\.0$/, '') : value.toPrecision(2).replace(/0+$/, '').replace(/\.$/, '');
   return unit === 'share' || unit === 'ratio' ? n : `${n} ${n === '1' ? unit.replace(/^(\S+?)s\b/, '$1') : unit}`;
 }
-/** Two doors are not ports: 0 is source code and -1 is the system as a whole. */
-export const doorTag = (port: number) => (port > 0 ? String(port) : port === 0 ? 'Code' : 'All');
+/** Door 0 is not a port. It holds findings in source code. */
+export const doorTag = (port: number) => (port > 0 ? String(port) : 'Code');
 export const doorName = (d: { label: string; port: number }) => (d.port > 0 ? `${d.label}, port ${d.port}` : d.label);
 /** Rounding must never turn a strong guess into certainty. */
 export const sure = (p: number) => (p > .99 ? 'over 99% sure' : `${Math.round(p * 100)}% sure`);
+/** "3 critical, 9 high" */
+export const severities = (counts: Partial<Record<Severity, number>>) => (Object.entries(counts) as [Severity, number][]).filter(([k]) => k !== 'info').slice(0, 3).map(([k, n]) => `${n} ${k}`).join(', ');

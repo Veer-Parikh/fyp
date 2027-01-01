@@ -10,8 +10,8 @@ from random import Random
 import lightgbm
 import numpy as np
 
-from parallax.behaviour import FEATURES, NAMES, windows
-from parallax.detector import judgeable
+from parallax.ids.behaviour import FEATURES, NAMES, windows
+from parallax.ids.detector import judgeable
 
 from .realdata import benign_split
 from .simulate import LABELS, scene

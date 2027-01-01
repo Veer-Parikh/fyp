@@ -10,6 +10,8 @@ const config: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   devIndicators: false,
+  // Addresses from before the two tools were separated.
+  redirects: async () => [['/live', '/ids/live'], ['/detector', '/ids/detector'], ['/i/:path*', '/']].map(([source, destination]) => ({ source, destination, permanent: false })),
   headers: async () => [{
     source: '/:path*',
     headers: [

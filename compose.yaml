@@ -104,7 +104,7 @@ services:
     # Only the API container, and ZAP's own health check, may give it work.
     environment: {ZAP_PORT: "8090"}
     command: [zap.sh, -daemon, -host, 0.0.0.0, -port, "8090", -config, api.disablekey=true, -config, "api.addrs.addr.name=10\\.77\\.0\\.(5|30)|localhost|127\\.0\\.0\\.1", -config, api.addrs.addr.regex=true]
-    # Not on the app network, so a website that attacks ZAP still cannot reach the investigations.
+    # Not on the app network, so a website that attacks ZAP still cannot reach saved recordings and systems.
     networks:
       outside:
       lab: {ipv4_address: 10.77.0.30}

@@ -1,16 +1,9 @@
-/** Where everything on the story map goes. Pure, so it can be tested without a browser. */
-import type { Detection, Door, Path, Story, Weakness } from './types.ts';
+/** Where everything on the two maps goes. Pure, so it can be tested without a browser. */
+import type { Assessment, Attack, Consequence, Door, Weakness } from './types.ts';
 
 export interface Box { x: number; y: number; w: number }
 export interface Link { id: string; d: string; width: number; from: string; to: string }
-export interface Actor { id: string; name: string; detections: string[] }
-export interface MapLayout {
-  height: number; width: number; actors: (Actor & Box)[]; hows: (Box & { detection: Detection })[]; doors: { door: Door; x: number; y: number; r: number; exposed: boolean; attacked: boolean }[];
-  weaknesses: (Box & { weakness: Weakness })[]; more: (Box & { door: string; count: number })[]; consequences: (Box & { id: string; title: string; chance: number })[];
-  cyan: Link[]; red: Link[]; worst: string[]; worstIds: Set<string>; hidden: { doors: number; detections: number };
-}
-
-const TOP = 52, LINE = 46, MAX_DOORS = 6, MAX_HOWS = 6, MAX_WEAK = 3;
+const TOP = 44;
 
 const curve = (x1: number, y1: number, x2: number, y2: number) => {
   const bend = (x2 - x1) * .5;
@@ -32,75 +25,85 @@ export function spread(wanted: number[], gap: number, low: number, high: number)
   return out;
 }
 
-export function actorsOf(detections: Detection[]): Actor[] {
+/* ---- scanner: door, what is weak behind it, what could happen ---- */
+
+export interface ScanMap {
+  height: number; doors: { door: Door; x: number; y: number }[]; weaknesses: (Box & { weakness: Weakness })[]; more: (Box & { door: string; count: number })[];
+  consequences: (Box & Consequence)[]; links: Link[]; main: Set<string>; hiddenDoors: number;
+}
+const LINE = 46, MAX_DOORS = 6, MAX_WEAK = 3, WEIGHT = { critical: 9, high: 5.5, medium: 3, low: 1.5, info: 1 };
+
+export function scanMap(a: Assessment, width: number): ScanMap {
+  const ranked = [...a.doors].sort((x, y) => y.risk - x.risk || x.port - y.port), weak = new Map(a.weaknesses.map(w => [w.id, w]));
+  const at = (x: number, w: number) => ({ x: x * width, w: w * width }), col = { door: 52, weak: at(.24, .38), then: at(.76, .24) };
+  const doors: ScanMap['doors'] = [], weaknesses: ScanMap['weaknesses'] = [], more: ScanMap['more'] = [];
+  let y = TOP;
+  for (const door of ranked.slice(0, MAX_DOORS)) {
+    const top = door.weaknesses.slice(0, MAX_WEAK), rest = door.weaknesses.length - top.length;
+    const lines = Math.max(1, top.length) * LINE + (rest ? 30 : 0), h = Math.max(112, lines + 30), middle = y + h / 2;
+    doors.push({ door, x: col.door, y: middle });
+    let line = middle - lines / 2 + LINE / 2;
+    for (const id of top) {
+      weaknesses.push({ weakness: weak.get(id)!, ...col.weak, y: line });
+      line += LINE;
+    }
+    if (rest) more.push({ door: door.id, count: rest, ...col.weak, y: line - 8 });
+    y += h;
+  }
+  const reached = a.consequences.filter(c => weaknesses.some(w => w.weakness.consequence === c.id)), height = Math.max(y + 8, TOP + reached.length * 84, 200);
+  const thenY = spread(reached.map(c => mean(weaknesses.filter(w => w.weakness.consequence === c.id).map(w => w.y))), 78, TOP + 30, height - 34);
+  const consequences = reached.map((c, n) => ({ ...c, ...col.then, y: thenY[n] }));
+  const links: Link[] = [];
+  for (const w of weaknesses) {
+    const d = doors.find(x => x.door.id === w.weakness.door)!, c = consequences.find(x => x.id === w.weakness.consequence)!, size = WEIGHT[w.weakness.severity];
+    links.push({ id: `${d.door.id}-${w.weakness.id}`, from: d.door.id, to: w.weakness.id, width: size, d: curve(d.x + 32, d.y, w.x - 12, w.y) });
+    links.push({ id: `${w.weakness.id}-${c.id}`, from: w.weakness.id, to: c.id, width: size, d: curve(w.x + w.w + 6, w.y, c.x - 12, c.y) });
+  }
+  const worst = weaknesses[0]?.weakness;
+  return { height, doors, weaknesses, more, consequences, links, main: new Set(worst ? [worst.door, worst.id, worst.consequence] : []), hiddenDoors: a.doors.length - doors.length + a.hidden_doors };
+}
+
+/* ---- intrusion detection: who, what they did, where it landed ---- */
+
+export interface Actor { id: string; name: string; attacks: string[] }
+export interface Place { id: string; target: string; port: number | null; name: string; note: string; attacks: string[] }
+export interface AttackMap { height: number; actors: (Actor & Box)[]; attacks: (Box & { attack: Attack })[]; places: (Place & Box)[]; links: Link[]; hidden: number }
+const MAX_ATTACKS = 6, ROW = 92;
+
+export function actorsOf(attacks: Attack[]): Actor[] {
   const by = new Map<string, Actor>();
-  for (const d of detections) {
+  for (const d of attacks) {
     const name = d.source_count > 1 ? `${d.source_count.toLocaleString('en')} machines` : d.source;
-    const a = by.get(name) ?? { id: `A${by.size + 1}`, name, detections: [] };
-    a.detections.push(d.id);
+    const a = by.get(name) ?? { id: `A${by.size + 1}`, name, attacks: [] };
+    a.attacks.push(d.id);
     by.set(name, a);
   }
   return [...by.values()];
 }
 
-export function layout(story: Story, width: number): MapLayout {
-  const ranked = [...story.doors].sort((a, b) => b.risk - a.risk || a.port - b.port);
-  const doorsShown = ranked.slice(0, MAX_DOORS);
-  const shown = new Set(doorsShown.map(d => d.id));
-  const weak = new Map(story.weaknesses.map(w => [w.id, w]));
-  const at = (x: number, w: number) => ({ x: x * width, w: w * width });
-  const col = { who: at(0, .125), how: at(.165, .17), door: .43 * width, weak: at(.5, .25), then: at(.835, .165) };
-
-  const doors: MapLayout['doors'] = [], weaknesses: MapLayout['weaknesses'] = [], more: MapLayout['more'] = [];
-  let y = TOP;
-  for (const door of doorsShown) {
-    const top = door.weaknesses.slice(0, MAX_WEAK), rest = door.weaknesses.length - top.length;
-    const lines = Math.max(1, top.length) * LINE + (rest ? 30 : 0), h = Math.max(112, lines + 30), middle = y + h / 2;
-    doors.push({ door, x: col.door, y: middle, r: 25, exposed: door.seen_by.includes('scan') || door.weaknesses.length > 0, attacked: door.activity.length > 0 });
-    let line = middle - lines / 2 + LINE / 2;
-    for (const id of top) {
-      weaknesses.push({ weakness: weak.get(id)!, x: col.weak.x, w: col.weak.w, y: line });
-      line += LINE;
-    }
-    if (rest) more.push({ door: door.id, count: rest, x: col.weak.x, w: col.weak.w, y: line - 8 });
-    y += h;
-  }
-  const important = [...story.detections].sort((a, b) => Number(b.label !== 'unclear') - Number(a.label !== 'unclear') || b.packets - a.packets).slice(0, MAX_HOWS);
-  const detections = story.detections.filter(d => important.includes(d));
-  const height = Math.max(y + 8, TOP + Math.max(detections.length, story.consequences.length) * 84, 240);
-  const middleOf = new Map(doors.map(d => [d.door.id, d.y]));
-
-  const touching = (d: Detection) => doorsShown.filter(x => x.activity.includes(d.id));
+export function attackMap(all: Attack[], width: number): AttackMap {
+  const biggest = [...all].sort((a, b) => Number(b.label !== 'unclear') - Number(a.label !== 'unclear') || b.packets - a.packets).slice(0, MAX_ATTACKS);
+  const shown = all.filter(d => biggest.includes(d)), height = TOP + Math.max(1, shown.length) * ROW;
+  const at = (x: number, w: number) => ({ x: x * width, w: w * width }), col = { who: at(0, .19), how: at(.28, .3), where: at(.7, .3) };
   // Attacks run down the page in the order they happened.
-  const howY = detections.map((_, n) => TOP + (height - TOP - 20) * (n + .5) / Math.max(1, detections.length));
-  const hows = detections.map((detection, n) => ({ detection, x: col.how.x, w: col.how.w, y: howY[n] }));
-  const actors = actorsOf(detections);
-  const actorY = spread(actors.map(a => mean(hows.filter(h => a.detections.includes(h.detection.id)).map(h => h.y))), 64, TOP + 30, height - 30);
-  const placedActors = actors.map((a, n) => ({ ...a, x: col.who.x, w: col.who.w, y: actorY[n] }));
-
-  const visible = new Map(weaknesses.map(w => [w.weakness.id, w]));
-  const paths = story.paths.filter(p => visible.has(p.weakness) && shown.has(p.door));
-  const reached = story.consequences.filter(c => paths.some(p => p.consequence === c.id));
-  const thenY = spread(reached.map(c => mean(paths.filter(p => p.consequence === c.id).map(p => visible.get(p.weakness)!.y))), 78, TOP + 30, height - 34);
-  const consequences = reached.map((c, n) => ({ ...c, x: col.then.x, w: col.then.w, y: thenY[n] }));
-  const thenAt = new Map(consequences.map(c => [c.id, c]));
-
-  const cyan: Link[] = [], red: Link[] = [], R = 32;
-  for (const a of placedActors) for (const h of hows) if (a.detections.includes(h.detection.id))
-    cyan.push({ id: `${a.id}-${h.detection.id}`, from: a.id, to: h.detection.id, width: 2, d: curve(a.x + a.w + 6, a.y, h.x - 12, h.y) });
-  for (const h of hows) for (const door of touching(h.detection))
-    cyan.push({ id: `${h.detection.id}-${door.id}`, from: h.detection.id, to: door.id, width: h.detection.label === 'port_scan' ? 2 : 6, d: curve(h.x + h.w + 6, h.y, col.door - R, middleOf.get(door.id)!) });
-  for (const w of weaknesses)
-    red.push({ id: `${w.weakness.door}-${w.weakness.id}`, from: w.weakness.door, to: w.weakness.id, width: 2, d: curve(col.door + R, middleOf.get(w.weakness.door)!, w.x - 12, w.y) });
-  for (const p of paths) {
-    const w = visible.get(p.weakness)!, c = thenAt.get(p.consequence)!;
-    red.push({ id: `${p.weakness}-${p.consequence}`, from: p.weakness, to: p.consequence, width: 1.5 + p.chance * 9, d: curve(w.x + w.w + 6, w.y, c.x - 12, c.y) });
+  const attacks = shown.map((attack, n) => ({ attack, ...col.how, y: TOP + (n + .5) * ROW })), yOf = new Map(attacks.map(a => [a.attack.id, a.y]));
+  const middle = (ids: string[]) => mean(ids.map(i => yOf.get(i)!));
+  const who = actorsOf(shown), whoY = spread(who.map(a => middle(a.attacks)), 64, TOP + 28, height - 28);
+  const actors = who.map((a, n) => ({ ...a, ...col.who, y: whoY[n] }));
+  const by = new Map<string, Place>();
+  for (const d of shown) {
+    const key = `${d.target} ${d.place.port ?? 'all'}`, p = by.get(key) ?? { id: key, target: d.target, ...d.place, attacks: [] };
+    p.attacks.push(d.id);
+    by.set(key, p);
   }
-  // The single path that matters most, drawn in white where both views agree.
-  const best: Path | undefined = [...paths].filter(p => p.detection && hows.some(h => h.detection.id === p.detection)).sort((a, b) => b.chance - a.chance)[0];
-  const actor = best && placedActors.find(a => a.detections.includes(best.detection!));
-  const chain = best && actor ? [[actor.id, best.detection!], [best.detection!, best.door], [best.door, best.weakness], [best.weakness, best.consequence]] : [];
-  const worst = chain.map(([a, b]) => [...cyan, ...red].find(l => l.from === a && l.to === b)?.d ?? '').filter(Boolean);
-  return { width, height, actors: placedActors, hows, doors, weaknesses, more, consequences, cyan, red, worst, worstIds: new Set(chain.flat()),
-    hidden: { doors: story.doors.length - doorsShown.length + (story.hidden_doors ?? 0), detections: story.detections.length - detections.length } };
+  const where = [...by.values()], whereY = spread(where.map(p => middle(p.attacks)), 84, TOP + 40, height - 40);
+  const places = where.map((p, n) => ({ ...p, ...col.where, y: whereY[n] })), links: Link[] = [];
+  for (const a of actors) for (const id of a.attacks) links.push({ id: `${a.id}-${id}`, from: a.id, to: id, width: 2, d: curve(a.x + a.w + 6, a.y, col.how.x - 12, yOf.get(id)!) });
+  for (const { attack: d, y } of attacks) for (const p of places) {
+    const landed = p.attacks.includes(d.id);
+    // A scan also points, thinly, at the open doors it found that were then attacked.
+    const found = !landed && d.label === 'port_scan' && p.target === d.target && p.port !== null && d.answered.includes(p.port);
+    if (landed || found) links.push({ id: `${d.id}-${p.id}`, from: d.id, to: p.id, width: landed ? 7 : 1.5, d: curve(col.how.x + col.how.w + 6, y, col.where.x - 8, p.y) });
+  }
+  return { height, actors, attacks, places, links, hidden: all.length - shown.length };
 }

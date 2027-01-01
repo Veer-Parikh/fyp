@@ -3,8 +3,8 @@
 import math
 from random import Random
 
-from parallax.behaviour import COMMAND_PORTS, LOGIN_PORTS
-from parallax.packets import ACK, FIN, PSH, RST, SYN, Packet
+from parallax.ids.behaviour import COMMAND_PORTS, LOGIN_PORTS
+from parallax.ids.packets import ACK, FIN, PSH, RST, SYN, Packet
 
 LABELS = ('normal', 'port_scan', 'password_guessing', 'syn_flood', 'udp_flood', 'web_flood')
 CAP = 9000
