@@ -1,0 +1,18 @@
+[
+  {"question":"Why should we use least privilege for service accounts?","expected":"access-control"},
+  {"question":"Where should authorization checks happen on an API?","expected":"access-control"},
+  {"question":"How do I keep a prepared SQL statement separate from values?","expected":"injection-prevention"},
+  {"question":"Can I switch to a parameterized database call?","expected":"injection-prevention"},
+  {"question":"What should go into our security logging events?","expected":"security-logging"},
+  {"question":"Should I redact sensitive application data?","expected":"security-logging"},
+  {"question":"Should administrators enable MFA?","expected":"authentication"},
+  {"question":"How do I store a user password safely?","expected":"authentication"},
+  {"question":"Our dependencies are outdated. What maintenance process should we use?","expected":"dependency-management"},
+  {"question":"Should I maintain a dependency inventory for releases?","expected":"dependency-management"},
+  {"question":"What should I check during certificate renewal?","expected":"secure-transport"},
+  {"question":"What is the role of transport encryption between services?","expected":"secure-transport"},
+  {"question":"How does a recursive DNS resolver cache answers?","expected":null},
+  {"question":"Explain network address translation.","expected":null},
+  {"question":"What is a flow capture file?","expected":null},
+  {"question":"What about a password and logging?","expected":null}
+]

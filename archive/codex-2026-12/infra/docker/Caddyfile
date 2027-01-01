@@ -1,0 +1,32 @@
+{
+	admin off
+	https_port 8443
+	auto_https disable_redirects
+	servers {
+		timeouts {
+			read_header 5s
+			read_body 25s
+			idle 60s
+		}
+	}
+}
+
+https://{$IDS_DOMAIN}:8443 {
+	{$IDS_CADDY_TLS_DIRECTIVE:}
+	request_body {
+		max_size 8388608
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+		-Server
+	}
+	reverse_proxy frontend:3000 {
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 20s
+		}
+	}
+}

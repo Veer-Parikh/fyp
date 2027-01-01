@@ -1,0 +1,35 @@
+services:
+  frontend:
+    ports: !reset []
+
+  ingress:
+    build:
+      context: .
+      dockerfile: infra/docker/ingress.Dockerfile
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      IDS_DOMAIN: ${IDS_DOMAIN:?Set IDS_DOMAIN to the release hostname}
+      IDS_CADDY_TLS_DIRECTIVE: ${IDS_CADDY_TLS_DIRECTIVE:-}
+    ports:
+      - "${IDS_HTTPS_BIND:-127.0.0.1}:${IDS_HTTPS_PORT:-443}:8443"
+    volumes:
+      - ./infra/docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - ingress_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+    mem_limit: 192m
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  certificates:
+  ingress_config:

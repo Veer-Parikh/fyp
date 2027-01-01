@@ -1,9 +1,31 @@
+# Secrets and local settings
 .env
 .env.*
 !.env.example
+
+# Built or installed
 .venv/
 venv/
 **/__pycache__/
 *.pyc
+node_modules/
+.next/
+*.tsbuildinfo
+*.log
+*.db
+*.db-wal
+*.db-shm
+coverage/
+
+# Recordings can hold private traffic. Only our own practice lab recordings are kept.
 *.pcap
-backend/logs/
+*.pcapng
+!samples/lab/*.pcap
+!backend/data/demo/capture.pcap
+samples/captures/
+samples/datasets/
+samples/flow-tables/
+
+# Debug output of the original flow tool. It holds raw packet contents.
+archive/original/logs/
+archive/original/CICFlowMeter-4.0/bin/logs/

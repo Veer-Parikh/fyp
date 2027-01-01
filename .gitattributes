@@ -1,0 +1,5 @@
+# The same line endings everywhere, so scripts run in Linux containers and the model's fingerprint stays true.
+* text=auto eol=lf
+backend/data/** -text
+samples/** -text
+archive/** -text

@@ -1,0 +1,13 @@
+[
+  {"question":"What authenication safeguards should administrators use?","expected":["authentication"]},
+  {"question":"Do we need a file signature check before accepting reports?","expected":["file-upload"]},
+  {"question":"How can I stop server-side request forgery in an outbound request feature?","expected":["ssrf-prevention"]},
+  {"question":"Should I rotate keys after finding leaked credentials in a commit?","expected":["secrets-management"]},
+  {"question":"Which browser cookie flags help protect sessions?","expected":["session-management"]},
+  {"question":"How do I make sure permissions are not too broad?","expected":["access-control"]},
+  {"question":"How do I restrict file uploads and what should our audit log record?","expected":["file-upload","security-logging"]},
+  {"question":"How can we rotate API keys and what should we check during certificate renewal?","expected":["secrets-management","secure-transport"]},
+  {"question":"How can I configure a DNS resolver?","expected":[]},
+  {"question":"What's the fastest way to sort a list of dates?","expected":[]},
+  {"question":"What about a password and logging?","expected":[]}
+]

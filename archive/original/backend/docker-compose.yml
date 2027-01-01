@@ -1,0 +1,4 @@
+# Compatibility entry point for the former backend-only command.
+name: ids-xai
+include:
+  - ../compose.yaml

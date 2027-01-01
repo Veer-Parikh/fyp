@@ -1,0 +1,20 @@
+services:
+  backend:
+    environment:
+      IDS_REQUIRE_ENROLLMENT: "1"
+      IDS_ENROLLMENT_FILE: /run/secrets/ids_enrollment
+    secrets:
+      - ids_enrollment
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 2
+  frontend:
+    environment:
+      IDS_SECURE_COOKIE: "1"
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 2
+
+secrets:
+  ids_enrollment:
+    file: ${IDS_ENROLLMENT_SOURCE:?Set IDS_ENROLLMENT_SOURCE to a readable secret file}

@@ -1,0 +1,81 @@
+name: ids-xai
+
+x-runtime: &runtime
+  init: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  backend:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    read_only: true
+    environment:
+      IDS_DB_PATH: /var/lib/ids/workspace.db
+    volumes:
+      - workspace:/var/lib/ids
+    networks: [private]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:9000/health/ready', timeout=2).close()"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: infra/docker/frontend.Dockerfile
+    environment:
+      BACKEND_URL: http://backend:9000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    networks: [default, private]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/', {signal: AbortSignal.timeout(2000)}).then(r => {if (!r.ok) process.exitCode = 1}).catch(() => {process.exitCode = 1})"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  api-test:
+    <<: *runtime
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+      target: test
+    network_mode: none
+    environment:
+      IDS_DB_PATH: /tmp/test-workspace.db
+
+  smoke:
+    <<: *runtime
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: infra/docker/frontend.Dockerfile
+      target: smoke
+    environment:
+      FRONTEND_URL: http://frontend:3000
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+networks:
+  private:
+    internal: true
+
+volumes:
+  workspace:
